@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Healthy Recipe Finder | About</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="./index.html">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 26C6 14 12 8 20 6c-1 10-5 16-14 20z" fill="#17372d" />
+            <path d="M16 28c0-8 4-13 10-15 1 8-3 13-10 15z" fill="#f08a4b" />
+          </svg>
+          <span>Healthy Recipe Finder</span>
+        </a>
+        <button
+          class="menu-button"
+          id="menu-button"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span class="visually-hidden">Menu</span>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav" id="nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html" aria-current="page">About</a></li>
+            <li><a href="./recipes.html">Recipes</a></li>
+          </ul>
+          <a class="button" href="./recipes.html">Browse recipes</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="split container about-intro">
+        <div class="split-text">
+          <p class="eyebrow">Our mission</p>
+          <h1>Help more people cook nourishing meals, more often.</h1>
+          <p>
+            Healthy Recipe Finder was created to prove that healthy eating can
+            be convenient, affordable, and genuinely delicious.
+          </p>
+          <p>
+            We showcase quick, whole-food dishes that anyone can master—no fancy
+            equipment, no ultra-processed shortcuts—just honest ingredients and
+            straightforward steps.
+          </p>
+        </div>
+        <div class="split-image">
+          <picture>
+            <source
+              media="(min-width: 768px)"
+              srcset="./assets/images/image-about-our-mission-large.webp"
+            />
+            <img
+              src="./assets/images/image-about-our-mission-small.webp"
+              alt="A woman chopping carrots in her kitchen"
+            />
+          </picture>
+        </div>
+      </section>
+      <section class="about-block container">
+        <h2>Why we exist</h2>
+        <ul class="about-list">
+          <li>
+            <h3>Cut through the noise.</h3>
+            <p>
+              The internet is bursting with recipes, yet most busy cooks still
+              default to take-away or packaged foods. We curate a tight
+              collection of fool-proof dishes so you can skip the scrolling and
+              start cooking.
+            </p>
+          </li>
+          <li>
+            <h3>Empower home kitchens.</h3>
+            <p>
+              When you control what goes into your meals, you control how you
+              feel. Every recipe is built around unrefined ingredients and ready
+              in about half an hour of active prep.
+            </p>
+          </li>
+          <li>
+            <h3>Make healthy look good.</h3>
+            <p>
+              High-resolution imagery shows you exactly what success looks
+              like—because we eat with our eyes first, and confidence matters.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section class="about-block container">
+        <h2>Our food philosophy</h2>
+        <ul class="about-list">
+          <li>
+            <h3>Whole ingredients first.</h3>
+            <p>
+              Fresh produce, grains, legumes, herbs, and quality fats form the
+              backbone of every recipe.
+            </p>
+          </li>
+          <li>
+            <h3>Flavor without compromise.</h3>
+            <p>
+              Spices, citrus, and natural sweetness replace excess salt, sugar,
+              and additives.
+            </p>
+          </li>
+          <li>
+            <h3>Respect for time.</h3>
+            <p>
+              Weeknight meals should slot into real schedules; weekend cooking
+              can be leisurely but never wasteful.
+            </p>
+          </li>
+          <li>
+            <h3>Sustainable choices.</h3>
+            <p>
+              Short ingredient lists cut down on food waste and carbon
+              footprint, while plant-forward dishes keep things planet-friendly.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section class="about-block container">
+        <h2>Beyond the plate</h2>
+        <p>
+          We believe food is a catalyst for community and well-being. By sharing
+          approachable recipes, we hope to:
+        </p>
+        <ul class="check-list">
+          <li>Encourage family dinners and social cooking.</li>
+          <li>Reduce reliance on single-use packaging and delivery waste.</li>
+          <li>Spark curiosity about seasonal produce and local agriculture.</li>
+        </ul>
+      </section>
+      <section class="cta container">
+        <h2>Ready to cook smarter?</h2>
+        <p>Hit the button, pick a recipe, and get dinner on the table—fast.</p>
+        <a class="button" href="./recipes.html">Browse recipes</a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Made with ❤️ and 🥑</p>
+    </footer>
+    <script src="./js/menu.js"></script>
+  </body>
+</html>

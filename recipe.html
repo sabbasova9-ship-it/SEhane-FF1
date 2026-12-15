@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Healthy Recipe Finder | Recipe</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="./index.html">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 26C6 14 12 8 20 6c-1 10-5 16-14 20z" fill="#17372d" />
+            <path d="M16 28c0-8 4-13 10-15 1 8-3 13-10 15z" fill="#f08a4b" />
+          </svg>
+          <span>Healthy Recipe Finder</span>
+        </a>
+        <button
+          class="menu-button"
+          id="menu-button"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span class="visually-hidden">Menu</span>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav" id="nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./recipes.html" aria-current="page">Recipes</a></li>
+          </ul>
+          <a class="button" href="./recipes.html">Browse recipes</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="./recipes.html">Recipes</a>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumb-title">…</span>
+      </nav>
+      <article id="recipe"></article>
+    </main>
+    <footer class="site-footer">
+      <p>Made with ❤️ and 🥑</p>
+    </footer>
+    <script src="./js/menu.js"></script>
+    <script>
+      const container = document.querySelector("#recipe");
+      const breadcrumbTitle = document.querySelector("#breadcrumb-title");
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug");
+      async function loadRecipe() {
+        const response = await fetch("./data.json");
+        const recipes = await response.json();
+        const recipe = recipes.find(function (item) {
+          return item.slug === slug;
+        });
+        if (recipe === undefined) {
+          breadcrumbTitle.textContent = "Not found";
+          container.innerHTML = `
+            <h1>Recipe not found</h1>
+            <p><a href="./recipes.html">Back to all recipes</a></p>
+          `;
+          return;
+        }
+        showRecipe(recipe);
+      }
+      function showRecipe(recipe) {
+        document.title = "Healthy Recipe Finder | " + recipe.title;
+        breadcrumbTitle.textContent = recipe.title;
+        const ingredientsHtml = recipe.ingredients
+          .map(function (item) {
+            return "<li>" + item + "</li>";
+          })
+          .join("");
+        const stepsHtml = recipe.instructions
+          .map(function (step) {
+            return "<li>" + step + "</li>";
+          })
+          .join("");
+        container.innerHTML = `
+          <div class="detail-top">
+            <img class="detail-image" src="${recipe.image.large}" alt="${recipe.title}">
+            <div>
+              <h1>${recipe.title}</h1>
+              <p class="detail-overview">${recipe.overview}</p>
+              <ul class="meta meta-box">
+                <li><strong>Servings</strong> ${recipe.servings}</li>
+                <li><strong>Prep</strong> ${recipe.prepMinutes} mins</li>
+                <li><strong>Cook</strong> ${recipe.cookMinutes} mins</li>
+              </ul>
+            </div>
+          </div>
+          <div class="detail-lists">
+            <section>
+              <h2>Ingredients</h2>
+              <ul class="bullet-list">${ingredientsHtml}</ul>
+            </section>
+            <section>
+              <h2>Instructions</h2>
+              <ol class="step-list">${stepsHtml}</ol>
+            </section>
+          </div>
+        `;
+      }
+      loadRecipe();
+    </script>
+  </body>
+</html>

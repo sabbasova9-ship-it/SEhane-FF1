@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Healthy Recipe Finder | Home</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="./index.html">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 26C6 14 12 8 20 6c-1 10-5 16-14 20z" fill="#17372d" />
+            <path d="M16 28c0-8 4-13 10-15 1 8-3 13-10 15z" fill="#f08a4b" />
+          </svg>
+          <span>Healthy Recipe Finder</span>
+        </a>
+        <button
+          class="menu-button"
+          id="menu-button"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span class="visually-hidden">Menu</span>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav" id="nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="./index.html" aria-current="page">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./recipes.html">Recipes</a></li>
+          </ul>
+          <a class="button" href="./recipes.html">Browse recipes</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero container">
+        <h1>Healthy meals, <span class="highlight">zero</span> fuss</h1>
+        <p>
+          Discover eight quick, whole-food recipes that you can cook tonight—no
+          processed junk, no guesswork.
+        </p>
+        <a class="button" href="./recipes.html">Start exploring</a>
+        <div class="hero-image">
+          <picture>
+            <source
+              media="(min-width: 768px)"
+              srcset="./assets/images/image-home-hero-large.webp"
+            />
+            <img
+              src="./assets/images/image-home-hero-small.webp"
+              alt="A woman slicing cucumber in a bright kitchen"
+            />
+          </picture>
+        </div>
+      </section>
+      <section class="features container">
+        <h2>What you'll get</h2>
+        <ul class="feature-list">
+          <li>
+            <span class="feature-icon" aria-hidden="true">🥕</span>
+            <h3>Whole-food recipes</h3>
+            <p>Each dish uses everyday, unprocessed ingredients.</p>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">⚡</span>
+            <h3>Minimum fuss</h3>
+            <p>
+              All recipes are designed to make eating healthy quick and easy.
+            </p>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">🔍</span>
+            <h3>Search in seconds</h3>
+            <p>
+              Filter by name or ingredient and jump straight to the recipe you
+              need.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section class="split container">
+        <div class="split-image">
+          <picture>
+            <source
+              media="(min-width: 768px)"
+              srcset="./assets/images/image-home-real-life-large.webp"
+            />
+            <img
+              src="./assets/images/image-home-real-life-small.webp"
+              alt="Someone cooking at home"
+            />
+          </picture>
+        </div>
+        <div class="split-text">
+          <h2>Built for real life</h2>
+          <p>
+            Cooking shouldn't be complicated. These recipes come in under 30
+            minutes of active time, fit busy schedules, and taste good enough to
+            repeat.
+          </p>
+          <p>
+            Whether you're new to the kitchen or just need fresh ideas, we've
+            got you covered.
+          </p>
+        </div>
+      </section>
+      <section class="cta container">
+        <h2>Ready to cook smarter?</h2>
+        <p>Hit the button, pick a recipe, and get dinner on the table—fast.</p>
+        <a class="button" href="./recipes.html">Browse recipes</a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Made with ❤️ and 🥑</p>
+    </footer>
+    <script src="./js/menu.js"></script>
+  </body>
+</html>

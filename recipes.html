@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Healthy Recipe Finder | Recipes</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="./index.html">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 26C6 14 12 8 20 6c-1 10-5 16-14 20z" fill="#17372d" />
+            <path d="M16 28c0-8 4-13 10-15 1 8-3 13-10 15z" fill="#f08a4b" />
+          </svg>
+          <span>Healthy Recipe Finder</span>
+        </a>
+        <button
+          class="menu-button"
+          id="menu-button"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span class="visually-hidden">Menu</span>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="nav" id="nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./recipes.html" aria-current="page">Recipes</a></li>
+          </ul>
+          <a class="button" href="./recipes.html">Browse recipes</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <section class="page-intro">
+        <h1>Explore our recipes</h1>
+        <p>
+          Discover simple, whole-food dishes. Search by name or ingredient, or
+          filter by time.
+        </p>
+      </section>
+      <form
+        class="filters"
+        id="filters"
+        role="search"
+        aria-label="Filter recipes"
+      >
+        <div class="field">
+          <label for="prep-select">Max prep time</label>
+          <select id="prep-select">
+            <option value="">Any</option>
+            <option value="0">0 minutes</option>
+            <option value="5">5 minutes</option>
+            <option value="10">10 minutes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cook-select">Max cook time</label>
+          <select id="cook-select">
+            <option value="">Any</option>
+            <option value="0">0 minutes</option>
+            <option value="5">5 minutes</option>
+            <option value="10">10 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="20">20 minutes</option>
+          </select>
+        </div>
+        <div class="field field-search">
+          <label for="search-input">Search recipes</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search by name or ingredient…"
+          />
+        </div>
+      </form>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <ul class="recipe-grid" id="recipe-grid"></ul>
+      <p class="empty-message" id="empty-message" hidden>
+        No recipes found. Try a different search or filter.
+      </p>
+    </main>
+    <footer class="site-footer">
+      <p>Made with ❤️ and 🥑</p>
+    </footer>
+    <script src="./js/menu.js"></script>
+    <script>
+      const grid = document.querySelector("#recipe-grid");
+      const searchInput = document.querySelector("#search-input");
+      const prepSelect = document.querySelector("#prep-select");
+      const cookSelect = document.querySelector("#cook-select");
+      const resultCount = document.querySelector("#result-count");
+      const emptyMessage = document.querySelector("#empty-message");
+      const form = document.querySelector("#filters");
+      let allRecipes = [];
+      async function loadRecipes() {
+        const response = await fetch("./data.json");
+        allRecipes = await response.json();
+        showRecipes();
+      }
+      function showRecipes() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        const maxPrep = prepSelect.value;
+        const maxCook = cookSelect.value;
+        const filtered = allRecipes.filter(function (recipe) {
+          const inTitle = recipe.title.toLowerCase().includes(searchText);
+          const inIngredients = recipe.ingredients
+            .join(" ")
+            .toLowerCase()
+            .includes(searchText);
+          const matchesSearch = inTitle || inIngredients;
+          const matchesPrep =
+            maxPrep === "" || recipe.prepMinutes <= Number(maxPrep);
+          const matchesCook =
+            maxCook === "" || recipe.cookMinutes <= Number(maxCook);
+          return matchesSearch && matchesPrep && matchesCook;
+        });
+        grid.innerHTML = filtered.map(createCard).join("");
+        resultCount.textContent = filtered.length + " recipe(s) found";
+        emptyMessage.hidden = filtered.length > 0;
+      }
+      function createCard(recipe) {
+        return `
+          <li class="card">
+            <img src="${recipe.image.small}" alt="${recipe.title}" loading="lazy">
+            <div class="card-body">
+              <h2>${recipe.title}</h2>
+              <p>${recipe.overview}</p>
+              <ul class="meta">
+                <li>Servings: ${recipe.servings}</li>
+                <li>Prep: ${recipe.prepMinutes} mins</li>
+                <li>Cook: ${recipe.cookMinutes} mins</li>
+              </ul>
+              <a class="button" href="./recipe.html?slug=${recipe.slug}">View recipe</a>
+            </div>
+          </li>
+        `;
+      }
+      searchInput.addEventListener("input", showRecipes);
+      prepSelect.addEventListener("change", showRecipes);
+      cookSelect.addEventListener("change", showRecipes);
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+      });
+      loadRecipes();
+    </script>
+  </body>
+</html>
